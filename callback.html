@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>TikTok authorization — Curiosul Automation</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Curiosul" width="483" height="193"><span>Automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="wrap">
+      <article class="doc">
+        <h1>TikTok authorization</h1>
+        <p class="meta">OAuth redirect page for Curiosul Automation</p>
+
+        <div id="ok" hidden>
+          <p><strong>TikTok returned an authorization code.</strong> Copy the value below and paste it into the Curiosul Automation tool on the creator's computer to finish connecting the account.</p>
+          <p><textarea id="payload" readonly rows="4" style="width:100%;font:15px ui-monospace,Consolas,monospace;padding:10px;border:2px solid var(--ink);border-radius:10px"></textarea></p>
+          <p><button id="copy" class="btn" type="button">Copy</button> <span id="copied" class="meta" hidden>Copied.</span></p>
+          <p class="meta">The code works only once, expires within minutes, and is useless without the secret key and the one-time verifier stored on the creator's computer.</p>
+        </div>
+
+        <div id="err" hidden>
+          <p><strong>The authorization was not completed.</strong></p>
+          <p id="errmsg"></p>
+          <p>No access was granted. You can close this page or start the authorization again from the tool.</p>
+        </div>
+
+        <div id="none">
+          <p>This page receives the result of a TikTok sign-in started from Curiosul Automation. It is used only by the Curiosul creator to connect their own TikTok account.</p>
+          <p>Nothing on this page is stored or sent anywhere: the result is shown only in your browser. See the <a href="privacy-policy.html#oauth">Privacy Policy</a>.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>Curiosul Automation</strong></p>
+        <p class="small">Independent creator project. Not affiliated with or endorsed by YouTube, Google, Meta or TikTok.</p>
+      </div>
+      <nav aria-label="Legal">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Runs only in the visitor's browser. No network requests, no storage.
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      var code = q.get('code'), state = q.get('state'), error = q.get('error');
+      if (code || error) {
+        // Remove the code from the address bar and browser history.
+        history.replaceState(null, '', window.location.pathname);
+        document.getElementById('none').hidden = true;
+      }
+      if (code) {
+        var p = new URLSearchParams();
+        p.set('code', code);
+        if (state) p.set('state', state);
+        if (q.get('scopes')) p.set('scopes', q.get('scopes'));
+        document.getElementById('payload').value = p.toString();
+        document.getElementById('ok').hidden = false;
+        document.getElementById('copy').addEventListener('click', function () {
+          var t = document.getElementById('payload');
+          t.select();
+          var done = function () { document.getElementById('copied').hidden = false; };
+          if (navigator.clipboard) { navigator.clipboard.writeText(t.value).then(done, function () { document.execCommand('copy'); done(); }); }
+          else { document.execCommand('copy'); done(); }
+        });
+      } else if (error) {
+        document.getElementById('errmsg').textContent = 'TikTok reported: ' + error + (q.get('error_description') ? ' (' + q.get('error_description') + ')' : '');
+        document.getElementById('err').hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
