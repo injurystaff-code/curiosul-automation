@@ -24,7 +24,7 @@
     <div class="wrap">
       <article class="doc">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective date: 9 December 2026 · Last updated: 9 December 2026</p>
+        <p class="meta">Effective date: 9 December 2026 · Last updated: 10 December 2026</p>
 
         <p>This Privacy Policy explains how <strong>Curiosul Automation</strong> (the “App”) handles information. The App is the private production and publishing tool of the <strong>Curiosul</strong> animated series. It runs on the creator's own computer and publishes videos only to accounts owned by the Curiosul creator.</p>
 
@@ -79,15 +79,23 @@
         <p>The App does <strong>not</strong> request or access TikTok data about other users, viewer analytics, comments, direct messages, followers, likes or the account's video list. TikTok data is used only to publish the creator's own videos. It is not used for advertising, profiling or any other purpose, and it is not sold.</p>
 
         <h2 id="oauth">5. OAuth authorization</h2>
-        <p>Every platform is connected through its own official OAuth authorization flow. For TikTok, this is TikTok Login Kit using OAuth 2.0 with PKCE (Proof Key for Code Exchange) and a <code>state</code> value. The account owner signs in on TikTok's own page and approves the permissions listed above. The App never sees or stores the account password. TikTok then returns an authorization code to the App's redirect page on this website (<a href="callback.html">callback.html</a>). That page only displays the code in the owner's browser so it can be pasted into the App. It does not store the code or send it anywhere, and it removes the code from the address bar. The code is single-use, expires quickly and cannot be used without the App's secret key and the PKCE verifier kept on the creator's computer. The App also checks the <code>state</code> value to reject authorizations it did not start, then exchanges the code for an access token and a refresh token. When the access token expires, the App uses the refresh token to obtain a new one. If the refresh token expires or is revoked, the owner must authorize the App again.</p>
+        <p>Every platform is connected through its own official OAuth authorization flow. For TikTok, the App is a desktop application that uses TikTok Login Kit for Desktop with OAuth 2.0 and PKCE (Proof Key for Code Exchange):</p>
+        <ul>
+          <li>The owner clicks “Connect with TikTok” in the App, which opens TikTok's own sign-in page in the browser. The owner signs in there and approves the permissions listed above. The App never sees or stores the TikTok password.</li>
+          <li>For every sign-in the App creates a new one-time PKCE verifier and a random <code>state</code> value.</li>
+          <li>TikTok returns the authorization code to a temporary listener that the App runs only on the owner's own computer (<code>http://127.0.0.1:3455/callback/</code>). The listener accepts connections from the same computer only and stops after one response. A response whose <code>state</code> does not match is rejected.</li>
+          <li>The App exchanges the code for an access token and a refresh token directly with TikTok's official API over HTTPS. No website or third-party server is involved.</li>
+          <li>According to TikTok, access tokens are valid for 2 hours and refresh tokens for 180 days. Each refresh issues a new refresh token and invalidates the previous one. If the refresh token expires or is revoked, the owner must connect again.</li>
+        </ul>
 
         <h2 id="storage">6. Token storage and protection</h2>
         <ul>
-          <li>Tokens and the App's own API credentials are stored as local files in a dedicated <code>secrets</code> folder on the creator's own Windows computer. They are not stored on any server or cloud service operated by us, and they are not part of this website or of any public repository.</li>
-          <li>That folder is excluded from version control, and the App masks tokens and keys in its logs.</li>
+          <li><strong>TikTok:</strong> the TikTok access and refresh tokens, and the App's TikTok client key and client secret, are stored only on the creator's Windows computer, encrypted with Windows Data Protection API (DPAPI). The encryption is bound to the creator's Windows user account, so the files cannot be decrypted by another Windows user or on another computer. Tokens are saved atomically, and only one process refreshes them at a time.</li>
+          <li><strong>YouTube and Facebook:</strong> their tokens are stored as local files in a dedicated <code>secrets</code> folder on the same computer. They are not separately encrypted; their protection relies on access to the creator's computer and Windows account.</li>
+          <li>No token or key is stored on any server or cloud service operated by us, on this website, or in any public repository. The secrets folder is excluded from version control.</li>
+          <li>The App masks tokens and keys in its logs and never displays them.</li>
           <li>Tokens are sent only to the issuing platform's official API over HTTPS.</li>
-          <li>The token files are not separately encrypted. Their protection relies on access to the creator's computer and its user account.</li>
-          <li>If we suspect that a token has been exposed, we revoke it at the platform and authorize the App again.</li>
+          <li>Encryption at rest does not protect against malicious software running under the same Windows account. If we suspect that a token or key has been exposed, we revoke or regenerate it at the platform and connect the App again.</li>
         </ul>
 
         <h2 id="other-platforms">7. YouTube and Facebook</h2>
@@ -99,7 +107,7 @@
 
         <h2 id="retention">9. Retention and deletion</h2>
         <ul>
-          <li><strong>Tokens:</strong> kept only while the platform connection is active. They are deleted when the owner revokes access or the integration is discontinued.</li>
+          <li><strong>Tokens:</strong> kept only while the platform connection is active. The owner can delete the stored TikTok token at any time with “Disconnect” in the App. Tokens are also deleted when the integration is discontinued.</li>
           <li><strong>Publishing records:</strong> for each episode, the App keeps a local record of the platform's publish or video ID, the publishing status and time, and a checksum of the uploaded file. This prevents the same video from being uploaded twice. These records contain no viewer data and are kept for as long as the episode remains published.</li>
           <li><strong>Creator info:</strong> used at posting time and not stored.</li>
           <li><strong>Published videos</strong> remain on each platform under that platform's own policies until the owner deletes them there.</li>
@@ -109,7 +117,7 @@
         <h2 id="revoke">10. Revoking access</h2>
         <p>The account owner can withdraw the App's access at any time:</p>
         <ul>
-          <li><strong>TikTok:</strong> in the TikTok app, under the account's settings for apps and websites connected to TikTok, remove Curiosul Automation.</li>
+          <li><strong>TikTok:</strong> in the TikTok app, go to Settings and privacy → Security → Apps and services (or “Manage app permissions”) and remove Curiosul Automation. You can also press “Disconnect” in the App to delete the token stored on the computer.</li>
           <li><strong>YouTube / Google:</strong> at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
           <li><strong>Facebook:</strong> in Facebook settings, under Business Integrations.</li>
         </ul>
