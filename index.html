@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curiosul Automation — original animated explainer videos</title>
+  <meta name="description" content="Curiosul Automation is the private production and publishing tool behind Curiosul, an original animated comedy-explainer series. It renders 16:9 and 9:16 videos and uploads them to the creator's own channels through official platform APIs.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Curiosul" width="483" height="193"><span>Automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <h1 id="hero-title">Weird questions. Serious answers. Unserious explanations.</h1>
+          <p>Curiosul Automation is the in-house production and publishing tool behind <strong>Curiosul</strong>, an original Romanian-language animated series that answers everyday “Why?” questions with real, sourced explanations and a lot of cartoon comedy.</p>
+          <div class="btns">
+            <a class="btn" href="#features">What it does</a>
+            <a class="btn alt" href="privacy-policy.html">Privacy Policy</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/banner.jpg" alt="Curiosul banner: the Curiosul character with a tractor, a sheep with headphones and a coffee cup" width="1600" height="900">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What Curiosul Automation does</h2>
+        <p class="lead">A single-creator tool that runs on the creator's own computer. It produces one episode at a time and publishes it only to the creator's own accounts.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🎬</div>
+            <h3>Original educational comedy</h3>
+            <p>Every episode starts from an everyday question (why we snore, why we open the fridge ten times) and arrives at a fact-checked explanation, told as a short cartoon comedy.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">✏️</div>
+            <h3>Custom animation</h3>
+            <p>The series' own characters, sets, props and visual gags are drawn as vector rigs and animated frame by frame. No stock footage and no third-party characters.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📐</div>
+            <h3>16:9 and 9:16 formats</h3>
+            <p>The same episode and the same soundtrack are rendered twice: a 16:9 master for YouTube and a recomposed vertical 9:16 version for mobile platforms, not a crop.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">▶️</div>
+            <h3>YouTube integration</h3>
+            <p>Uploads the 16:9 episode, thumbnail and subtitles to the Curiosul channel through the YouTube Data API, scheduled for the daily release time.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📘</div>
+            <h3>Facebook integration</h3>
+            <p>Schedules the episode on the Curiosul Facebook Page through the Meta Graph API, with its cover image and captions.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔐</div>
+            <h3>OAuth and official APIs only</h3>
+            <p>Each platform is connected through its official OAuth authorization by the account owner. Videos are uploaded only through official APIs, with no scraping and no browser automation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" class="alt-bg" aria-labelledby="platforms-title">
+      <div class="wrap">
+        <h2 id="platforms-title">Platforms</h2>
+        <p class="lead">Curiosul Automation publishes only to accounts owned by the Curiosul creator. It does not offer sign-in or publishing to other users.</p>
+        <div class="platforms">
+          <article class="platform">
+            <h3>YouTube <span class="badge live">Active</span></h3>
+            <p>16:9 episodes uploaded via the YouTube Data API v3.</p>
+            <a href="https://www.youtube.com/@curiosul-k3s" rel="noopener">youtube.com/@curiosul-k3s</a>
+          </article>
+          <article class="platform">
+            <h3>Facebook <span class="badge live">Active</span></h3>
+            <p>Episodes scheduled on the Curiosul Page via the Meta Graph API.</p>
+            <a href="https://www.facebook.com/1499428146585750" rel="noopener">Curiosul on Facebook</a>
+          </article>
+          <article class="platform">
+            <h3>TikTok <span class="badge dev">In development</span></h3>
+            <p>An integration with the TikTok Content Posting API (Login Kit, OAuth 2.0 with PKCE) is being built and has not yet been reviewed or approved by TikTok. It does not post to TikTok today.</p>
+            <a href="https://www.tiktok.com/@curiosul18" rel="noopener">tiktok.com/@curiosul18</a>
+          </article>
+        </div>
+        <div class="notice">
+          <strong>About the TikTok integration:</strong> once TikTok approves the app, the tool will upload the creator's own vertical episodes to the creator's own TikTok account <a href="https://www.tiktok.com/@curiosul18" rel="noopener">@curiosul18</a>, using the <code>user.info.basic</code> and <code>video.publish</code> permissions. Until TikTok completes its review, any test post is private (visible only to the account owner). See the <a href="privacy-policy.html#tiktok">Privacy Policy</a> for how TikTok data is handled.
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How publishing works</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>1. Produce</h3>
+            <p>The episode is written, fact-checked, voiced, animated and quality-checked in both formats on the creator's computer.</p>
+          </article>
+          <article class="card">
+            <h3>2. Authorize</h3>
+            <p>The account owner signs in once with each platform's official OAuth screen and grants only the permissions needed to upload.</p>
+          </article>
+          <article class="card">
+            <h3>3. Publish</h3>
+            <p>The finished file is uploaded through the platform's official API to the owner's account. Each platform receives an episode only once.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>Curiosul Automation</strong></p>
+        <p class="small">Independent creator project. Not affiliated with or endorsed by YouTube, Google, Meta or TikTok.</p>
+        <p class="small">Contact: <a href="mailto:injurystaff@gmail.com">injurystaff@gmail.com</a></p>
+      </div>
+      <nav aria-label="Legal">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="https://www.tiktok.com/@curiosul18" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

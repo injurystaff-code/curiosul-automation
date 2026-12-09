@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Curiosul Automation</title>
+  <meta name="description" content="How Curiosul Automation handles data, including data received through TikTok, YouTube and Facebook OAuth authorization.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.png" alt="Curiosul" width="483" height="193"><span>Automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html" aria-current="page">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="wrap">
+      <article class="doc">
+        <h1>Privacy Policy</h1>
+        <p class="meta">Effective date: 9 December 2026 · Last updated: 9 December 2026</p>
+
+        <p>This Privacy Policy explains how <strong>Curiosul Automation</strong> (the “App”) handles information. The App is the private production and publishing tool of the <strong>Curiosul</strong> animated series. It runs on the creator's own computer and publishes videos only to accounts owned by the Curiosul creator.</p>
+
+        <nav class="toc" aria-label="Contents">
+          <strong>Contents</strong>
+          <ol>
+            <li><a href="#controller">Who is responsible</a></li>
+            <li><a href="#scope">Who this policy covers</a></li>
+            <li><a href="#website">This website</a></li>
+            <li><a href="#tiktok">TikTok data</a></li>
+            <li><a href="#oauth">OAuth authorization</a></li>
+            <li><a href="#storage">Token storage and protection</a></li>
+            <li><a href="#other-platforms">YouTube and Facebook</a></li>
+            <li><a href="#sharing">Sharing of data</a></li>
+            <li><a href="#retention">Retention and deletion</a></li>
+            <li><a href="#revoke">Revoking access</a></li>
+            <li><a href="#rights">Your rights (GDPR)</a></li>
+            <li><a href="#children">Children</a></li>
+            <li><a href="#changes">Changes to this policy</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="controller">1. Who is responsible</h2>
+        <p>The data controller for the App is <strong>Marius Twin</strong>, Romania (“we”, “us”). Contact: <a href="mailto:injurystaff@gmail.com">injurystaff@gmail.com</a>.</p>
+
+        <h2 id="scope">2. Who this policy covers</h2>
+        <p>The App is a single-creator tool. It does not offer accounts, sign-up or sign-in to the public, and only the Curiosul creator connects their own platform accounts to it. This policy therefore covers:</p>
+        <ul>
+          <li>the Curiosul creator's own platform accounts connected to the App (TikTok, YouTube, Facebook); and</li>
+          <li>visitors to this website.</li>
+        </ul>
+        <p>The App does not collect data about people who watch Curiosul videos on TikTok, YouTube or Facebook. It does not read viewers' profiles, comments, messages, followers or contacts.</p>
+
+        <h2 id="website">3. This website</h2>
+        <p>This website is a static site hosted by GitHub Pages (GitHub, Inc.). It uses no cookies, no analytics, no tracking pixels, no advertising and no forms, and it loads no third-party fonts or scripts. When you visit, GitHub may process technical data such as your IP address to deliver the pages and keep the service secure, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>. We do not receive or store that data.</p>
+
+        <h2 id="tiktok">4. TikTok data</h2>
+        <p><strong>Status:</strong> the TikTok integration is in development and has not yet been reviewed or approved by TikTok. Until it is approved, any post made through it is private (visible only to the account owner). This section describes how the integration handles data once the account owner authorizes it.</p>
+        <p>The App connects only to the Curiosul creator's own TikTok account (<a href="https://www.tiktok.com/@curiosul18" rel="noopener">@curiosul18</a>) and requests only these TikTok permissions (scopes):</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Permission / data</th><th>What the App receives or sends</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><code>user.info.basic</code></td><td>The account's basic profile information and its <code>open_id</code> (an identifier for the account within this App).</td><td>To confirm that the connected account is the Curiosul account before anything is posted.</td></tr>
+              <tr><td><code>video.publish</code></td><td>Sends the creator's own video file, caption and posting settings to TikTok. Receives a publish ID and the post status.</td><td>To publish Curiosul episodes to the creator's own TikTok account and confirm whether each post succeeded.</td></tr>
+              <tr><td>Creator info (before each post)</td><td>The posting options TikTok allows for the account, such as available privacy levels and maximum video length.</td><td>To choose valid settings for the post. This information is used at posting time and is not stored.</td></tr>
+              <tr><td>Access and refresh tokens</td><td>Credentials issued by TikTok after the owner authorizes the App.</td><td>To call the TikTok API on the owner's behalf without asking them to sign in every time.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The App does <strong>not</strong> request or access TikTok data about other users, viewer analytics, comments, direct messages, followers, likes or the account's video list. TikTok data is used only to publish the creator's own videos. It is not used for advertising, profiling or any other purpose, and it is not sold.</p>
+
+        <h2 id="oauth">5. OAuth authorization</h2>
+        <p>Every platform is connected through its own official OAuth authorization flow. For TikTok, this is TikTok Login Kit using OAuth 2.0 with PKCE (Proof Key for Code Exchange) and a <code>state</code> value. The account owner signs in on TikTok's own page and approves the permissions listed above. The App never sees or stores the account password. TikTok then returns an authorization code, which the App exchanges for an access token and a refresh token. When the access token expires, the App uses the refresh token to obtain a new one. If the refresh token expires or is revoked, the owner must authorize the App again.</p>
+
+        <h2 id="storage">6. Token storage and protection</h2>
+        <ul>
+          <li>Tokens and the App's own API credentials are stored as local files in a dedicated <code>secrets</code> folder on the creator's own Windows computer. They are not stored on any server or cloud service operated by us, and they are not part of this website or of any public repository.</li>
+          <li>That folder is excluded from version control, and the App masks tokens and keys in its logs.</li>
+          <li>Tokens are sent only to the issuing platform's official API over HTTPS.</li>
+          <li>The token files are not separately encrypted. Their protection relies on access to the creator's computer and its user account.</li>
+          <li>If we suspect that a token has been exposed, we revoke it at the platform and authorize the App again.</li>
+        </ul>
+
+        <h2 id="other-platforms">7. YouTube and Facebook</h2>
+        <p><strong>YouTube:</strong> the App uses the YouTube Data API to upload videos, thumbnails and subtitles to the Curiosul channel, using the <code>youtube.upload</code> and <code>youtube.force-ssl</code> permissions. It also reads basic channel and video information to verify the channel. The App's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. See also the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>.</p>
+        <p><strong>Facebook:</strong> the App uses the Meta Graph API to schedule videos on the Curiosul Facebook Page, using Page permissions (<code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>). It may read aggregate statistics of its own videos to plan future episodes. See the <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Meta Privacy Policy</a>.</p>
+
+        <h2 id="sharing">8. Sharing of data</h2>
+        <p>Data received from a platform is sent back only to that same platform's API, to carry out the action the owner authorized. We do not sell, rent or share TikTok, YouTube or Facebook data with any other company, and we do not use it for advertising. We may disclose information if the law requires it.</p>
+
+        <h2 id="retention">9. Retention and deletion</h2>
+        <ul>
+          <li><strong>Tokens:</strong> kept only while the platform connection is active. They are deleted when the owner revokes access or the integration is discontinued.</li>
+          <li><strong>Publishing records:</strong> for each episode, the App keeps a local record of the platform's publish or video ID, the publishing status and time, and a checksum of the uploaded file. This prevents the same video from being uploaded twice. These records contain no viewer data and are kept for as long as the episode remains published.</li>
+          <li><strong>Creator info:</strong> used at posting time and not stored.</li>
+          <li><strong>Published videos</strong> remain on each platform under that platform's own policies until the owner deletes them there.</li>
+        </ul>
+        <p>To request deletion of any data described here, contact us at the address in <a href="#contact">section 14</a>.</p>
+
+        <h2 id="revoke">10. Revoking access</h2>
+        <p>The account owner can withdraw the App's access at any time:</p>
+        <ul>
+          <li><strong>TikTok:</strong> in the TikTok app, under the account's settings for apps and websites connected to TikTok, remove Curiosul Automation.</li>
+          <li><strong>YouTube / Google:</strong> at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
+          <li><strong>Facebook:</strong> in Facebook settings, under Business Integrations.</li>
+        </ul>
+        <p>After access is revoked, the App can no longer post to that account, and the stored tokens for it are deleted.</p>
+
+        <h2 id="rights">11. Your rights (GDPR)</h2>
+        <p>We process the limited data described above on these legal bases under the EU General Data Protection Regulation (GDPR):</p>
+        <ul>
+          <li>the account owner's authorization and the performance of the service they requested (Art. 6(1)(b));</li>
+          <li>our legitimate interest in operating and securing the App and this website (Art. 6(1)(f)).</li>
+        </ul>
+        <p>Where the GDPR applies, you have the right to:</p>
+        <ul>
+          <li>access your personal data;</li>
+          <li>have it corrected;</li>
+          <li>have it erased;</li>
+          <li>restrict or object to its processing;</li>
+          <li>receive it in a portable format;</li>
+          <li>withdraw consent at any time.</li>
+        </ul>
+        <p>To exercise these rights, contact us at the address below. We respond within one month. You also have the right to lodge a complaint with a data protection supervisory authority, in particular in the EU member state where you live or where you believe a breach occurred. In Romania this is the National Supervisory Authority for Personal Data Processing (<a href="https://www.dataprotection.ro/" rel="noopener">ANSPDCP</a>).</p>
+        <p><strong>International transfers:</strong> TikTok, Google, Meta and GitHub may process data outside the European Economic Area under their own safeguards, as described in their privacy policies.</p>
+
+        <h2 id="children">12. Children</h2>
+        <p>The App is not directed to children and does not knowingly collect data from children. The App has no public users.</p>
+
+        <h2 id="changes">13. Changes to this policy</h2>
+        <p>We will update this page when the App's data practices change, for example when the TikTok integration is approved. The “Last updated” date at the top shows when the policy last changed.</p>
+
+        <h2 id="contact">14. Contact</h2>
+        <p>Marius Twin, Romania<br>Email: <a href="mailto:injurystaff@gmail.com">injurystaff@gmail.com</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p><strong>Curiosul Automation</strong></p>
+        <p class="small">Independent creator project. Not affiliated with or endorsed by YouTube, Google, Meta or TikTok.</p>
+      </div>
+      <nav aria-label="Legal">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
