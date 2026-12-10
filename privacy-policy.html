@@ -24,7 +24,7 @@
     <div class="wrap">
       <article class="doc">
         <h1>Privacy Policy</h1>
-        <p class="meta">Effective date: 9 December 2026 · Last updated: 10 December 2026</p>
+        <p class="meta">Effective date: 9 December 2026 · Last updated: 11 December 2026</p>
 
         <p>This Privacy Policy explains how <strong>Curiosul Automation</strong> (the “App”) handles information. The App is the private production and publishing tool of the <strong>Curiosul</strong> animated series. It runs on the creator's own computer and publishes videos only to accounts owned by the Curiosul creator.</p>
 
@@ -63,20 +63,19 @@
         <p>This website is a static site hosted by GitHub Pages (GitHub, Inc.). It uses no cookies, no analytics, no tracking pixels, no advertising and no forms, and it loads no third-party fonts or scripts. When you visit, GitHub may process technical data such as your IP address to deliver the pages and keep the service secure, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>. We do not receive or store that data.</p>
 
         <h2 id="tiktok">4. TikTok data</h2>
-        <p><strong>Status:</strong> the TikTok integration is in development and has not yet been reviewed or approved by TikTok. Until it is approved, any post made through it is private (visible only to the account owner). This section describes how the integration handles data once the account owner authorizes it.</p>
+        <p><strong>Status:</strong> the TikTok integration has not been reviewed or approved by TikTok and currently runs only in TikTok's Sandbox test environment. It does not publish anything by itself: it sends a video to the TikTok inbox of the account owner, who reviews, edits and posts it (or discards it) in the TikTok app. This section describes how the integration handles data once the account owner authorizes it.</p>
         <p>The App connects only to the Curiosul creator's own TikTok account (<a href="https://www.tiktok.com/@curiosul18" rel="noopener">@curiosul18</a>) and requests only these TikTok permissions (scopes):</p>
         <div class="table-scroll">
           <table>
             <thead><tr><th>Permission / data</th><th>What the App receives or sends</th><th>Why</th></tr></thead>
             <tbody>
               <tr><td><code>user.info.basic</code></td><td>The account's basic profile information and its <code>open_id</code> (an identifier for the account within this App).</td><td>To confirm that the connected account is the Curiosul account before anything is posted.</td></tr>
-              <tr><td><code>video.publish</code></td><td>Sends the creator's own video file, caption and posting settings to TikTok. Receives a publish ID and the post status.</td><td>To publish Curiosul episodes to the creator's own TikTok account and confirm whether each post succeeded.</td></tr>
-              <tr><td>Creator info (before each post)</td><td>The posting options TikTok allows for the account, such as available privacy levels and maximum video length.</td><td>To choose valid settings for the post. This information is used at posting time and is not stored.</td></tr>
+              <tr><td><code>video.upload</code></td><td>Sends the creator's own video file to TikTok (Upload to inbox). No caption, privacy setting or other post data is sent. Receives a publish ID and the upload status.</td><td>To deliver a Curiosul episode to the creator's TikTok inbox, where the creator finishes and posts it in the TikTok app, and to confirm that the upload arrived.</td></tr>
               <tr><td>Access and refresh tokens</td><td>Credentials issued by TikTok after the owner authorizes the App.</td><td>To call the TikTok API on the owner's behalf without asking them to sign in every time.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>The App does <strong>not</strong> request or access TikTok data about other users, viewer analytics, comments, direct messages, followers, likes or the account's video list. TikTok data is used only to publish the creator's own videos. It is not used for advertising, profiling or any other purpose, and it is not sold.</p>
+        <p>The App does <strong>not</strong> request or access TikTok data about other users, viewer analytics, comments, direct messages, followers, likes or the account's video list. TikTok data is used only to deliver the creator's own videos to the creator's own account. It is not used for advertising, profiling or any other purpose, and it is not sold.</p>
 
         <h2 id="oauth">5. OAuth authorization</h2>
         <p>Every platform is connected through its own official OAuth authorization flow. For TikTok, the App is a desktop application that uses TikTok Login Kit for Desktop with OAuth 2.0 and PKCE (Proof Key for Code Exchange):</p>
@@ -109,7 +108,7 @@
         <ul>
           <li><strong>Tokens:</strong> kept only while the platform connection is active. The owner can delete the stored TikTok token at any time with “Disconnect” in the App. Tokens are also deleted when the integration is discontinued.</li>
           <li><strong>Publishing records:</strong> for each episode, the App keeps a local record of the platform's publish or video ID, the publishing status and time, and a checksum of the uploaded file. This prevents the same video from being uploaded twice. These records contain no viewer data and are kept for as long as the episode remains published.</li>
-          <li><strong>Creator info:</strong> used at posting time and not stored.</li>
+          <li><strong>TikTok profile information</strong> (display name, avatar): shown in the App while connected and not stored; only the account's <code>open_id</code> is kept, to make sure uploads go to the same account.</li>
           <li><strong>Published videos</strong> remain on each platform under that platform's own policies until the owner deletes them there.</li>
         </ul>
         <p>To request deletion of any data described here, contact us at the address in <a href="#contact">section 14</a>.</p>
